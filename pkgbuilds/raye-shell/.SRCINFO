@@ -1,0 +1,35 @@
+pkgbase = raye-shell
+	pkgdesc = Raye taskbar, Start menu and quick settings for Plasma
+	pkgver = 1.0.30.r207.g18a7a98
+	pkgrel = 1
+	url = https://github.com/Raye-Linux/theme
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = cmake
+	makedepends = extra-cmake-modules
+	makedepends = git
+	makedepends = ninja
+	makedepends = plasma-wayland-protocols
+	makedepends = qt6-svg
+	depends = bluez-qt
+	depends = kconfig
+	depends = kcoreaddons
+	depends = kglobalaccel
+	depends = ki18n
+	depends = kio
+	depends = kservice
+	depends = kwin
+	depends = kwindowsystem
+	depends = libplasma
+	depends = plasma-activities-stats
+	depends = plasma-nm
+	depends = plasma-pa
+	depends = plasma-workspace
+	depends = powerdevil
+	depends = qt6-base
+	depends = qt6-declarative
+	depends = raye-style
+	source = raye-theme::git+https://github.com/Raye-Linux/theme.git#commit=18a7a9820d635df6eff5ee88123afcc9a1e17e8e
+	sha256sums = SKIP
+
+pkgname = raye-shell

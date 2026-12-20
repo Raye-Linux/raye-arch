@@ -1,0 +1,60 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Maintainer: whozach <354028294+whozach@users.noreply.github.com>
+
+# The Raye desktop shell for Plasma: taskbar, Start menu and quick settings.
+# Built from the shell/ tree of the upstream theme repository, plus the
+# plain QML sign-in module the shell and lock screen read.
+#
+# Not built yet: kwin/launchfeedback (the ring beside the pointer while an
+# app starts). It is written for the effect API of KWin 6.6 and does not
+# compile against the KWin that Arch ships; it needs a port upstream.
+
+pkgname=raye-shell
+pkgver=1.0.30.r207.g18a7a98
+pkgrel=1
+pkgdesc="Raye taskbar, Start menu and quick settings for Plasma"
+arch=('x86_64')
+url="https://github.com/Raye-Linux/theme"
+license=('GPL-3.0-or-later')
+# The quick settings and taskbar QML import the network, sound, power and
+# Bluetooth modules of Plasma, and the snap script runs inside KWin.
+depends=('bluez-qt' 'kconfig' 'kcoreaddons' 'kglobalaccel' 'ki18n' 'kio' 'kservice' 'kwin'
+         'kwindowsystem' 'libplasma' 'plasma-activities-stats' 'plasma-nm' 'plasma-pa'
+         'plasma-workspace' 'powerdevil' 'qt6-base' 'qt6-declarative' 'raye-style')
+makedepends=('cmake' 'extra-cmake-modules' 'git' 'ninja' 'plasma-wayland-protocols' 'qt6-svg')
+_commit=18a7a9820d635df6eff5ee88123afcc9a1e17e8e
+source=("raye-theme::git+https://github.com/Raye-Linux/theme.git#commit=$_commit")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd raye-theme
+  local _version
+  _version=$(sed -n '1s/^raye-theme (\(.*\)) .*$/\1/p' debian/changelog)
+  printf '%s.r%s.g%s' "$_version" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+prepare() {
+  # Some translation files define a message twice, which msgfmt refuses:
+  # keep the first definition of each.
+  local _po
+  for _po in raye-theme/shell/po/*/*.po; do
+    msguniq --use-first -o "$_po" "$_po"
+  done
+}
+
+build() {
+  cmake -S raye-theme/shell -B build-shell -G Ninja \
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DBUILD_TESTING=OFF \
+    -DRAYE_SHELL_SNAP_RELAY=ON
+  cmake --build build-shell
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build-shell
+
+  # The sign-in module is plain QML: copy the module files, not its tests.
+  cd raye-theme/signin/org/raye/signin
+  install -Dm644 -t "$pkgdir/usr/lib/qt6/qml/org/raye/signin" qmldir *.qml
+}
