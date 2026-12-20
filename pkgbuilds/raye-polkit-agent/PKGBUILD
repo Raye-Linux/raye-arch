@@ -1,0 +1,39 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Maintainer: whozach <354028294+whozach@users.noreply.github.com>
+
+# The Raye admin prompt: the window that asks for a password when an app
+# needs administrator rights. Built from the session/polkit/ tree of the
+# upstream theme repository.
+
+pkgname=raye-polkit-agent
+pkgver=1.0.30.r207.g18a7a98
+pkgrel=1
+pkgdesc="Raye password prompt for administrator actions"
+arch=('x86_64')
+url="https://github.com/Raye-Linux/theme"
+license=('GPL-3.0-or-later')
+depends=('glib2' 'glibc' 'layer-shell-qt' 'libstdc++' 'polkit' 'qt6-base' 'qt6-declarative'
+         'inter-font' 'raye-style')
+makedepends=('cmake' 'git' 'ninja')
+_commit=18a7a9820d635df6eff5ee88123afcc9a1e17e8e
+source=("raye-theme::git+https://github.com/Raye-Linux/theme.git#commit=$_commit")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd raye-theme
+  local _version
+  _version=$(sed -n '1s/^raye-theme (\(.*\)) .*$/\1/p' debian/changelog)
+  printf '%s.r%s.g%s' "$_version" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+build() {
+  cmake -S raye-theme/session/polkit -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+}
