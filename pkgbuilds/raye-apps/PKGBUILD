@@ -1,0 +1,40 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Maintainer: whozach <354028294+whozach@users.noreply.github.com>
+
+# Raye's own small apps, built from one upstream repository: Task Manager,
+# Calendar, Clock, Scan, the graphics apps, Control Panel, Registry Editor,
+# the desktop portal and the names given to the stock apps.
+
+pkgname=raye-apps
+pkgver=0.r65.gb1a1044
+pkgrel=1
+pkgdesc="Raye's small desktop apps"
+arch=('x86_64')
+url="https://github.com/Raye-Linux/apps"
+license=('GPL-3.0-or-later AND LGPL-2.1-or-later AND CC0-1.0')
+depends=('dconf' 'kconfig' 'kcoreaddons' 'kcrash' 'kdbusaddons' 'kguiaddons' 'ki18n' 'kio'
+         'knotifications' 'kservice' 'kstatusnotifieritem' 'kwayland' 'kwindowsystem' 'qt6-base'
+         'qt6-declarative' 'qt6-multimedia' 'qt6-wayland' 'raye-style' 'wayland')
+makedepends=('cmake' 'extra-cmake-modules' 'git' 'ninja' 'plasma-wayland-protocols' 'python')
+_commit=b1a1044bc218a60adc1bf584b9150f12bf6b24ce
+source=("$pkgname::git+https://github.com/Raye-Linux/apps.git#commit=$_commit")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$pkgname"
+  local _version
+  _version=$(sed -n '1s/^[^ ]* (\(.*\)) .*$/\1/p' debian/changelog)
+  printf '%s.r%s.g%s' "${_version//[-~]/.}" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+build() {
+  cmake -S "$pkgname" -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+}

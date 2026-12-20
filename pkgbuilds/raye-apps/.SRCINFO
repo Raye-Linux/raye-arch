@@ -1,0 +1,36 @@
+pkgbase = raye-apps
+	pkgdesc = Raye's small desktop apps
+	pkgver = 0.r65.gb1a1044
+	pkgrel = 1
+	url = https://github.com/Raye-Linux/apps
+	arch = x86_64
+	license = GPL-3.0-or-later AND LGPL-2.1-or-later AND CC0-1.0
+	makedepends = cmake
+	makedepends = extra-cmake-modules
+	makedepends = git
+	makedepends = ninja
+	makedepends = plasma-wayland-protocols
+	makedepends = python
+	depends = dconf
+	depends = kconfig
+	depends = kcoreaddons
+	depends = kcrash
+	depends = kdbusaddons
+	depends = kguiaddons
+	depends = ki18n
+	depends = kio
+	depends = knotifications
+	depends = kservice
+	depends = kstatusnotifieritem
+	depends = kwayland
+	depends = kwindowsystem
+	depends = qt6-base
+	depends = qt6-declarative
+	depends = qt6-multimedia
+	depends = qt6-wayland
+	depends = raye-style
+	depends = wayland
+	source = raye-apps::git+https://github.com/Raye-Linux/apps.git#commit=b1a1044bc218a60adc1bf584b9150f12bf6b24ce
+	sha256sums = SKIP
+
+pkgname = raye-apps
