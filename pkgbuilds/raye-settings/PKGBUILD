@@ -1,0 +1,42 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Maintainer: whozach <354028294+whozach@users.noreply.github.com>
+
+pkgname=raye-settings
+pkgver=2.0.r188.g54a270c
+pkgrel=1
+pkgdesc="Raye Settings: the settings app of the Raye desktop"
+arch=('x86_64')
+url="https://github.com/Raye-Linux/settings"
+license=('GPL-3.0-or-later')
+depends=('bluez-qt' 'flatpak' 'kcmutils' 'kconfig' 'kcoreaddons' 'kdbusaddons' 'ki18n' 'kio'
+         'kirigami' 'knotifications' 'kwindowsystem' 'layer-shell-qt' 'libkscreen'
+         'networkmanager-qt' 'packagekit-qt6' 'pulseaudio-qt' 'qt6-base' 'qt6-declarative'
+         'qt6-multimedia' 'raye-style' 'solid')
+makedepends=('cmake' 'extra-cmake-modules' 'git' 'ninja')
+_commit=54a270cc06d217185423a2fba04594ffe387d14c
+source=("$pkgname::git+https://github.com/Raye-Linux/settings.git#commit=$_commit")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$pkgname"
+  printf '%s.r%s.g%s' "$(tr -d '[:space:]' < VERSION)" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+build() {
+  cmake -S "$pkgname" -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DBUILD_TESTING=OFF
+  cmake --build build
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+
+  # Upstream replaces Plasma's systemsettings and kcmshell6 commands with
+  # wrappers that open Raye Settings. pacman does not let two packages own one
+  # file, so the wrappers are kept out of /usr/bin until Raye Arch has its own
+  # way to switch them in; the stock commands keep working.
+  install -d "$pkgdir/usr/share/raye-settings/wrappers"
+  mv "$pkgdir/usr/bin/systemsettings" "$pkgdir/usr/bin/kcmshell6" "$pkgdir/usr/share/raye-settings/wrappers/"
+}

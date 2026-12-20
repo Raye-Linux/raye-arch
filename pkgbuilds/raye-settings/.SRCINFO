@@ -1,0 +1,36 @@
+pkgbase = raye-settings
+	pkgdesc = Raye Settings: the settings app of the Raye desktop
+	pkgver = 2.0.r188.g54a270c
+	pkgrel = 1
+	url = https://github.com/Raye-Linux/settings
+	arch = x86_64
+	license = GPL-3.0-or-later
+	makedepends = cmake
+	makedepends = extra-cmake-modules
+	makedepends = git
+	makedepends = ninja
+	depends = bluez-qt
+	depends = flatpak
+	depends = kcmutils
+	depends = kconfig
+	depends = kcoreaddons
+	depends = kdbusaddons
+	depends = ki18n
+	depends = kio
+	depends = kirigami
+	depends = knotifications
+	depends = kwindowsystem
+	depends = layer-shell-qt
+	depends = libkscreen
+	depends = networkmanager-qt
+	depends = packagekit-qt6
+	depends = pulseaudio-qt
+	depends = qt6-base
+	depends = qt6-declarative
+	depends = qt6-multimedia
+	depends = raye-style
+	depends = solid
+	source = raye-settings::git+https://github.com/Raye-Linux/settings.git#commit=54a270cc06d217185423a2fba04594ffe387d14c
+	sha256sums = SKIP
+
+pkgname = raye-settings
