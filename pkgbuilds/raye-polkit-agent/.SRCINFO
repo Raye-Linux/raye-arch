@@ -1,7 +1,7 @@
 pkgbase = raye-polkit-agent
 	pkgdesc = Raye password prompt for administrator actions
 	pkgver = 1.0.30.r207.g18a7a98
-	pkgrel = 1
+	pkgrel = 2
 	url = https://github.com/Raye-Linux/theme
 	arch = x86_64
 	license = GPL-3.0-or-later
@@ -10,13 +10,13 @@ pkgbase = raye-polkit-agent
 	makedepends = ninja
 	depends = glib2
 	depends = glibc
+	depends = inter-font
 	depends = layer-shell-qt
 	depends = libstdc++
 	depends = polkit
 	depends = qt6-base
 	depends = qt6-declarative
-	depends = inter-font
-	depends = raye-style
+	depends = raye-shell
 	source = raye-theme::git+https://github.com/Raye-Linux/theme.git#commit=18a7a9820d635df6eff5ee88123afcc9a1e17e8e
 	sha256sums = SKIP
 
