@@ -1,0 +1,46 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Maintainer: whozach <354028294+whozach@users.noreply.github.com>
+
+pkgname=raye-archive
+pkgver=0.5beta1.r2.g7b95801
+pkgrel=1
+pkgdesc="Raye archive engine: a library and a tool that open, test, extract and create archives"
+arch=('x86_64')
+url="https://github.com/Raye-Linux/archive"
+license=('GPL-3.0-or-later AND BSD-2-Clause AND ISC')
+depends=('brotli' 'bzip2' 'gcc-libs' 'glibc' 'lz4' 'openssl' 'xz' 'zlib' 'zstd')
+makedepends=('cmake' 'git' 'ninja' 'python')
+provides=('libraye-archive.so')
+_commit=7b95801b70c2fb189455f085976f80ca073e36b4
+source=("$pkgname::git+https://github.com/Raye-Linux/archive.git#commit=$_commit")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$pkgname"
+  local _version
+  _version=$(sed -n 's/^set(RAYE_ARCHIVE_VERSION_STRING "\(.*\)")$/\1/p' CMakeLists.txt)
+  printf '%s.r%s.g%s' "${_version//\~/}" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+prepare() {
+  # test_core.cpp calls getpid() without its header, which GCC on Arch rejects.
+  sed -i 's|^#include <algorithm>$|#include <unistd.h>\n\n&|' "$pkgname/tests/core/test_core.cpp"
+}
+
+build() {
+  cmake -S "$pkgname" -B build -G Ninja \
+    -DCMAKE_BUILD_TYPE=None \
+    -DCMAKE_INSTALL_PREFIX=/usr \
+    -DBUILD_TESTING=ON
+  cmake --build build
+}
+
+check() {
+  ctest --test-dir build --output-on-failure --no-tests=error
+}
+
+package() {
+  DESTDIR="$pkgdir" cmake --install build
+  # The BSD-2-Clause and ISC notices of the imported files.
+  install -Dm644 "$pkgname/debian/copyright" "$pkgdir/usr/share/licenses/$pkgname/copyright"
+}

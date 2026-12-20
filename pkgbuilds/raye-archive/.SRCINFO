@@ -1,0 +1,25 @@
+pkgbase = raye-archive
+	pkgdesc = Raye archive engine: a library and a tool that open, test, extract and create archives
+	pkgver = 0.5beta1.r2.g7b95801
+	pkgrel = 1
+	url = https://github.com/Raye-Linux/archive
+	arch = x86_64
+	license = GPL-3.0-or-later AND BSD-2-Clause AND ISC
+	makedepends = cmake
+	makedepends = git
+	makedepends = ninja
+	makedepends = python
+	depends = brotli
+	depends = bzip2
+	depends = gcc-libs
+	depends = glibc
+	depends = lz4
+	depends = openssl
+	depends = xz
+	depends = zlib
+	depends = zstd
+	provides = libraye-archive.so
+	source = raye-archive::git+https://github.com/Raye-Linux/archive.git#commit=7b95801b70c2fb189455f085976f80ca073e36b4
+	sha256sums = SKIP
+
+pkgname = raye-archive
