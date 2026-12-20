@@ -1,0 +1,58 @@
+# SPDX-License-Identifier: GPL-3.0-or-later
+# Maintainer: whozach <354028294+whozach@users.noreply.github.com>
+
+# The Raye look, built from the upstream theme repository. This first step
+# packages the parts that are plain files: icons, pointers and sounds. The
+# compiled parts (style, shell, sign-in screens) are added package by package.
+
+pkgbase=raye-theme
+pkgname=('raye-icon-theme' 'raye-cursor-theme' 'raye-sound-theme')
+pkgver=1.0.30.r207.g18a7a98
+pkgrel=1
+arch=('any')
+url="https://github.com/Raye-Linux/theme"
+license=('GPL-3.0-or-later')
+makedepends=('git')
+_commit=18a7a9820d635df6eff5ee88123afcc9a1e17e8e
+source=("$pkgbase::git+https://github.com/Raye-Linux/theme.git#commit=$_commit")
+sha256sums=('SKIP')
+
+pkgver() {
+  cd "$pkgbase"
+  local _version
+  _version=$(sed -n '1s/^raye-theme (\(.*\)) .*$/\1/p' debian/changelog)
+  printf '%s.r%s.g%s' "$_version" "$(git rev-list --count HEAD)" "$(git rev-parse --short=7 HEAD)"
+}
+
+# Copy theme folders as they are, links included, into a folder of $pkgdir.
+_install_themes() {
+  local _dest="$1"
+  shift
+  install -d "$pkgdir/$_dest"
+  cp -a --no-preserve=ownership "$@" "$pkgdir/$_dest/"
+}
+
+package_raye-icon-theme() {
+  pkgdesc="Raye icon set, light and dark"
+  # The index.theme files inherit from Breeze, Papirus and hicolor.
+  depends=('breeze-icons' 'hicolor-icon-theme' 'papirus-icon-theme')
+
+  cd "$pkgbase/icons"
+  _install_themes usr/share/icons Raye Raye-Dark
+}
+
+package_raye-cursor-theme() {
+  pkgdesc="Raye pointers, light and dark"
+
+  cd "$pkgbase/cursors"
+  _install_themes usr/share/icons Raye Raye-Dark
+}
+
+package_raye-sound-theme() {
+  pkgdesc="Raye sounds"
+  # index.theme inherits from the freedesktop sound theme.
+  depends=('sound-theme-freedesktop')
+
+  cd "$pkgbase/sounds"
+  _install_themes usr/share/sounds raye
+}
