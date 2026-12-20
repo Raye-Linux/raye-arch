@@ -1,12 +1,19 @@
 pkgbase = raye-theme
 	pkgver = 1.0.30.r207.g18a7a98
-	pkgrel = 2
+	pkgrel = 3
 	url = https://github.com/Raye-Linux/theme
 	arch = any
 	license = CC-BY-SA-4.0
 	makedepends = git
 	source = raye-theme::git+https://github.com/Raye-Linux/theme.git#commit=18a7a9820d635df6eff5ee88123afcc9a1e17e8e
 	sha256sums = SKIP
+
+pkgname = raye-theme
+	pkgdesc = Raye look for Plasma: Night and Day themes, colours, wallpapers and terminal schemes
+	license = GPL-3.0-or-later AND CC-BY-SA-4.0
+	optdepends = raye-icon-theme: the icons the look selects
+	optdepends = raye-cursor-theme: the pointers the look selects
+	optdepends = raye-sound-theme: the sounds the look selects
 
 pkgname = raye-icon-theme
 	pkgdesc = Raye icon set, light and dark

@@ -2,13 +2,14 @@
 # Maintainer: whozach <354028294+whozach@users.noreply.github.com>
 
 # The Raye look, built from the upstream theme repository. This first step
-# packages the parts that are plain files: icons, pointers and sounds. The
-# compiled parts (style, shell, sign-in screens) are added package by package.
+# packages the parts that are plain files: the Plasma look, wallpapers and
+# colours, icons, pointers and sounds. The system defaults and the compiled
+# parts (style, shell, sign-in screens) are added package by package.
 
 pkgbase=raye-theme
-pkgname=('raye-icon-theme' 'raye-cursor-theme' 'raye-sound-theme')
+pkgname=('raye-theme' 'raye-icon-theme' 'raye-cursor-theme' 'raye-sound-theme')
 pkgver=1.0.30.r207.g18a7a98
-pkgrel=2
+pkgrel=3
 arch=('any')
 url="https://github.com/Raye-Linux/theme"
 license=('CC-BY-SA-4.0')
@@ -30,6 +31,33 @@ _install_themes() {
   shift
   install -d "$pkgdir/$_dest"
   cp -a --no-preserve=ownership "$@" "$pkgdir/$_dest/"
+}
+
+package_raye-theme() {
+  pkgdesc="Raye look for Plasma: Night and Day themes, colours, wallpapers and terminal schemes"
+  license=('GPL-3.0-or-later AND CC-BY-SA-4.0')
+  optdepends=('raye-icon-theme: the icons the look selects'
+              'raye-cursor-theme: the pointers the look selects'
+              'raye-sound-theme: the sounds the look selects')
+
+  cd "$pkgbase"
+  # Plasma refuses look-and-feel parts reached through a link that leaves the
+  # package folder, and Day links to Night's splash and logout: copy them.
+  install -d "$pkgdir/usr/share/plasma/look-and-feel"
+  cp -rL --no-preserve=ownership lookandfeel/org.raye.night.desktop lookandfeel/org.raye.day.desktop \
+    "$pkgdir/usr/share/plasma/look-and-feel/"
+
+  _install_themes usr/share/plasma/desktoptheme desktoptheme/raye
+  _install_themes usr/share/wallpapers wallpaper/Raye wallpaper/Raye-*
+  _install_themes usr/share/plasma/wallpapers wallpaper-animated/org.raye.animated
+  _install_themes usr/share/raye/wallpapers wallpaper-animated/motion
+
+  install -Dm644 -t "$pkgdir/usr/share/color-schemes" colors/RayeNight.colors colors/RayeDay.colors
+  install -Dm644 -t "$pkgdir/usr/share/org.kde.syntax-highlighting/themes" colors/editor/RayeNight.theme colors/editor/RayeDay.theme
+  install -Dm644 -t "$pkgdir/usr/share/konsole" konsole/RayeNight.colorscheme konsole/RayeDay.colorscheme konsole/Raye.profile
+
+  install -Dm644 -t "$pkgdir/usr/share/pixmaps" assets/logo/raye-eye.png
+  install -Dm644 -t "$pkgdir/usr/share/raye" assets/logo/raye-logo.png assets/logo/raye-logo-night.png
 }
 
 package_raye-icon-theme() {
