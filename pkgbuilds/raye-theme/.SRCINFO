@@ -1,6 +1,6 @@
 pkgbase = raye-theme
 	pkgver = 1.0.30.r207.g18a7a98
-	pkgrel = 4
+	pkgrel = 5
 	url = https://github.com/Raye-Linux/theme
 	arch = any
 	license = CC-BY-SA-4.0

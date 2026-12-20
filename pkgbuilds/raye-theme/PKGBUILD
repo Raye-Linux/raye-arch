@@ -10,7 +10,7 @@ pkgbase=raye-theme
 pkgname=('raye-theme' 'raye-icon-theme' 'raye-cursor-theme' 'raye-sound-theme'
          'raye-sddm-theme' 'raye-plymouth-theme' 'raye-grub-theme')
 pkgver=1.0.30.r207.g18a7a98
-pkgrel=4
+pkgrel=5
 arch=('any')
 url="https://github.com/Raye-Linux/theme"
 license=('CC-BY-SA-4.0')
@@ -95,8 +95,9 @@ package_raye-sddm-theme() {
 
   cd "$pkgbase"
   _install_themes usr/share/sddm/themes sddm/raye
-  # SDDM reads this folder in name order: the file selects the Raye theme.
-  install -Dm644 sddm/sddm-theme-raye.conf "$pkgdir/usr/lib/sddm/sddm.conf.d/20-raye-theme.conf"
+  # SDDM reads this folder in name order and the last file wins, so the name
+  # has to sort after default.conf for the Raye theme to be selected.
+  install -Dm644 -t "$pkgdir/usr/lib/sddm/sddm.conf.d" sddm/sddm-theme-raye.conf
 }
 
 package_raye-plymouth-theme() {
