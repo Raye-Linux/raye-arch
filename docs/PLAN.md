@@ -69,7 +69,7 @@ Rules for every PKGBUILD:
   Raye repositories have no release tags yet), with a checksum.
 - Dependencies come from the official Arch repositories. Nothing is taken
   from the AUR or from another distribution's packaging.
-- `pkgver` follows the Raye release number in `iso/VERSION` upstream, with
+- `pkgver` is the version the upstream project gives itself, with
   the commit count and hash appended.
 - Tests that upstream ships run in `check()`.
 
