@@ -136,9 +136,12 @@ What builds today leaves these out, each for a stated reason:
   commands in place of the stock files. pacman does not let two packages
   own one file, so these are not switched in yet. `raye-settings` keeps its
   two wrappers under `/usr/share/raye-settings/wrappers`.
-- **System defaults.** The files that make Raye the default look for every
-  account (`/etc/xdg` settings, session scripts) are not packaged yet: they
-  are to be tested in a virtual machine first.
+- **System defaults.** `raye-desktop-defaults` makes Raye the look of new
+  accounts (tested in a virtual machine with a new account). Left out for
+  now: the taskbar layout (new accounts get Plasma's own panel in Raye
+  colours), the Wayland sign-in settings (`config/sddm-raye.conf`), the
+  accent repair step, the Flatpak overrides and the "KDE Plasma (standard)"
+  session.
 - **Boot.** `raye-grub-theme` ships without the Inter bitmap fonts, so GRUB
   draws titles in its built-in font; `raye-plymouth-theme` ships without an
   initramfs hook. Both need Arch versions (`mkinitcpio`, static Inter faces).

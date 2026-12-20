@@ -8,9 +8,10 @@
 
 pkgbase=raye-theme
 pkgname=('raye-theme' 'raye-icon-theme' 'raye-cursor-theme' 'raye-sound-theme'
-         'raye-sddm-theme' 'raye-plymouth-theme' 'raye-grub-theme')
+         'raye-sddm-theme' 'raye-plymouth-theme' 'raye-grub-theme'
+         'raye-desktop-defaults')
 pkgver=1.0.30.r207.g18a7a98
-pkgrel=5
+pkgrel=6
 arch=('any')
 url="https://github.com/Raye-Linux/theme"
 license=('CC-BY-SA-4.0')
@@ -116,4 +117,73 @@ package_raye-grub-theme() {
 
   cd "$pkgbase"
   _install_themes usr/share/grub/themes grub/raye
+}
+
+# The settings that make Raye the look a new account starts with. They are
+# system defaults under /etc/xdg: an account's own settings still win.
+package_raye-desktop-defaults() {
+  pkgdesc="System defaults that make Raye the look of new accounts"
+  license=('GPL-3.0-or-later')
+  depends=('breeze-gtk' 'inter-font' 'kconfig' 'raye-cursor-theme'
+           'raye-icon-theme' 'raye-shell' 'raye-sound-theme' 'raye-style'
+           'raye-theme' 'ttf-cascadia-code')
+  # deepin-kwin ships its own /etc/xdg/kdeglobals and kwinrc.
+  conflicts=('deepin-kwin')
+  backup=(etc/xdg/{kdeglobals,kded5rc,ksplashrc,kscreenlockerrc,powerdevilrc}
+          etc/xdg/{kcm-about-distrorc,kwinrc,kwinrulesrc,ksmserverrc}
+          etc/xdg/{kcminputrc,klaunchrc,plasmarc,plasmaparc,konsolerc}
+          etc/xdg/gtk-{3.0,4.0}/settings.ini)
+  cd "$pkgbase"
+
+  local _f
+  for _f in kdeglobals kded5rc ksplashrc kscreenlockerrc powerdevilrc \
+            kcm-about-distrorc kwinrc kwinrulesrc ksmserverrc kcminputrc \
+            klaunchrc plasmarc plasmaparc; do
+    install -Dm644 "config/$_f" "$pkgdir/etc/xdg/$_f"
+  done
+  install -Dm644 konsole/konsolerc "$pkgdir/etc/xdg/konsolerc"
+  install -Dm644 config/gtk-3.0/settings.ini "$pkgdir/etc/xdg/gtk-3.0/settings.ini"
+  install -Dm644 config/gtk-4.0/settings.ini "$pkgdir/etc/xdg/gtk-4.0/settings.ini"
+
+  # "About this system" names what this edition is built on and uses the
+  # logo raye-theme installs.
+  sed -i -e 's|^Variant=.*|Variant=Based on Arch Linux|' \
+         -e 's|^LogoPath=.*|LogoPath=/usr/share/pixmaps/raye-eye.png|' \
+    "$pkgdir/etc/xdg/kcm-about-distrorc"
+
+  # Font rules: the file lives with fontconfig's own, the link turns it on.
+  install -Dm644 config/fonts/50-raye-fonts.conf \
+    "$pkgdir/usr/share/fontconfig/conf.avail/50-raye-fonts.conf"
+  install -d "$pkgdir/etc/fonts/conf.d"
+  ln -s /usr/share/fontconfig/conf.avail/50-raye-fonts.conf \
+    "$pkgdir/etc/fonts/conf.d/50-raye-fonts.conf"
+
+  # Sourced by the Plasma session at sign-in.
+  install -Dm644 -t "$pkgdir/etc/xdg/plasma-workspace/env" \
+    config/plasma-workspace/env/raye-apps-look.sh session/raye-first-login.sh
+  # The picture raye-first-login.sh hands to the splash on a first sign-in.
+  install -Dm644 -t "$pkgdir/usr/share/raye/signin" assets/signin/first-login-marker.png
+
+  # Helpers run by the session. Upstream keeps them in /usr/libexec, which
+  # Arch does not use: they go to /usr/lib/raye and the callers follow.
+  install -Dm755 -t "$pkgdir/usr/lib/raye" \
+    config/raye-shortcut-defaults session/raye-tray-defaults
+  install -Dm644 config/kglobalshortcutsrc "$pkgdir/usr/share/raye/kglobalshortcutsrc"
+  install -Dm644 session/raye-tray-defaults.desktop \
+    "$pkgdir/etc/xdg/autostart/raye-tray-defaults.desktop"
+  install -d "$pkgdir/usr/lib/systemd/user"
+  cp -r config/systemd/user/plasma-{kglobalaccel,kwin_wayland,plasmashell}.service.d \
+    "$pkgdir/usr/lib/systemd/user/"
+  find "$pkgdir/usr/lib/systemd/user" -type f -exec chmod 644 {} +
+  sed -i 's|/usr/libexec/|/usr/lib/raye/|g' \
+    "$pkgdir/etc/xdg/autostart/raye-tray-defaults.desktop" \
+    "$pkgdir/usr/lib/systemd/user/plasma-kglobalaccel.service.d/raye-shortcut-defaults.conf"
+
+  # The window animations kwinrc turns on.
+  install -d "$pkgdir/usr/share/kwin-wayland/effects"
+  cp -r kwin/effects/raye_{maximize,popups,windows} "$pkgdir/usr/share/kwin-wayland/effects/"
+  find "$pkgdir/usr/share/kwin-wayland" -type d -exec chmod 755 {} +
+  find "$pkgdir/usr/share/kwin-wayland" -type f -exec chmod 644 {} +
+
+  install -Dm644 LICENSE "$pkgdir/usr/share/licenses/$pkgname/LICENSE"
 }
