@@ -8,10 +8,10 @@
 pkgbase=raye-theme
 pkgname=('raye-icon-theme' 'raye-cursor-theme' 'raye-sound-theme')
 pkgver=1.0.30.r207.g18a7a98
-pkgrel=1
+pkgrel=2
 arch=('any')
 url="https://github.com/Raye-Linux/theme"
-license=('GPL-3.0-or-later')
+license=('CC-BY-SA-4.0')
 makedepends=('git')
 _commit=18a7a9820d635df6eff5ee88123afcc9a1e17e8e
 source=("$pkgbase::git+https://github.com/Raye-Linux/theme.git#commit=$_commit")
