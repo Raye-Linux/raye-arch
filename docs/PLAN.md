@@ -56,8 +56,8 @@ row is one upstream Raye repository and the packages built from it.
 | Raye repository | Packages | Notes |
 |---|---|---|
 | `archive` | `raye-archive` | C++ library and tool, no desktop dependency. First package. |
-| `theme` | `raye-theme`, `raye-style`, `raye-icon-theme`, `raye-cursor-theme`, `raye-sound-theme`, `raye-shell`, `raye-sddm-theme`, `raye-plymouth-theme`, `raye-grub-theme`, `raye-polkit-agent` | One split PKGBUILD. Needs the Inter font and Plasma 6.6 or newer. |
-| `apps` | `raye-taskmanager`, `raye-calendar`, `raye-clock`, `raye-scan`, `raye-graphics`, `raye-controlpanel`, `raye-regedit`, `raye-app-identity`, `xdg-desktop-portal-raye` | One split PKGBUILD (CMake, Qt 6, KDE Frameworks 6). |
+| `theme` | `raye-theme`, `raye-style`, `raye-icon-theme`, `raye-cursor-theme`, `raye-sound-theme`, `raye-shell`, `raye-sddm-theme`, `raye-plymouth-theme`, `raye-grub-theme`, `raye-polkit-agent` | The plain files come from the `raye-theme` PKGBUILD; `raye-style`, `raye-shell` and `raye-polkit-agent` each have their own. Needs the Inter font and Plasma 6.6 or newer. |
+| `apps` | `raye-apps` | One package for now (Task Manager, Calendar, Clock, Scan, graphics, Control Panel, Registry Editor, the portal); to be split per app. |
 | `settings` | `raye-settings` | CMake, Qt 6, Kirigami. |
 | `files` | `raye-files` | Raye's fork of Dolphin. |
 | `store` | `raye-store` | Needs a pacman backend upstream before it can manage system packages; Flatpak works as is. |
@@ -120,3 +120,27 @@ Secure Boot, the gaming and Windows-apps sets.
   base would be the mainline kernel with the Raye patches and config
   fragments on top.
 - **Hosting.** Where the pacman repository and the images are served from.
+
+## 11. Known gaps in the packages
+
+What builds today leaves these out, each for a stated reason:
+
+- **Tests.** The packages build with `BUILD_TESTING=OFF`, except
+  `raye-archive`. Upstream's test suites need a display-less Plasma session
+  and more build dependencies; they are to be switched on package by package.
+- **Launch feedback.** `kwin/launchfeedback` is written for the effect API
+  of KWin 6.6 and does not compile against Arch's KWin. It needs a port
+  upstream.
+- **Files that replace Plasma's own.** Upstream puts its lock screen, its
+  volume and brightness pop-up, and its `systemsettings` and `kcmshell6`
+  commands in place of the stock files. pacman does not let two packages
+  own one file, so these are not switched in yet. `raye-settings` keeps its
+  two wrappers under `/usr/share/raye-settings/wrappers`.
+- **System defaults.** The files that make Raye the default look for every
+  account (`/etc/xdg` settings, session scripts) are not packaged yet: they
+  are to be tested in a virtual machine first.
+- **Boot.** `raye-grub-theme` ships without the Inter bitmap fonts, so GRUB
+  draws titles in its built-in font; `raye-plymouth-theme` ships without an
+  initramfs hook. Both need Arch versions (`mkinitcpio`, static Inter faces).
+- **Paths.** Some upstream files install to `/usr/libexec`, which Arch does
+  not use; they are left where upstream's own service files look for them.
