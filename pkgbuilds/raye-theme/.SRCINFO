@@ -1,6 +1,6 @@
 pkgbase = raye-theme
 	pkgver = 1.0.30.r207.g18a7a98
-	pkgrel = 3
+	pkgrel = 4
 	url = https://github.com/Raye-Linux/theme
 	arch = any
 	license = CC-BY-SA-4.0
@@ -27,3 +27,23 @@ pkgname = raye-cursor-theme
 pkgname = raye-sound-theme
 	pkgdesc = Raye sounds
 	depends = sound-theme-freedesktop
+
+pkgname = raye-sddm-theme
+	pkgdesc = Raye sign-in screen for SDDM
+	license = GPL-3.0-or-later AND CC-BY-SA-4.0
+	depends = inter-font
+	depends = plasma-nm
+	depends = plasma-workspace
+	depends = qt6-virtualkeyboard
+	depends = raye-shell
+	depends = sddm
+
+pkgname = raye-plymouth-theme
+	pkgdesc = Raye boot splash for Plymouth
+	license = GPL-3.0-or-later AND CC-BY-SA-4.0
+	depends = plymouth
+
+pkgname = raye-grub-theme
+	pkgdesc = Raye boot menu theme for GRUB
+	license = GPL-3.0-or-later AND CC-BY-SA-4.0
+	depends = grub
