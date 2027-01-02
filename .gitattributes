@@ -1,0 +1,3 @@
+# Arch build tools and patches require Unix line endings, including when
+# the checkout is shared with WSL from Windows.
+* text=auto eol=lf
